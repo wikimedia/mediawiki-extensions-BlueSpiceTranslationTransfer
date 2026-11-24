@@ -1,0 +1,129 @@
+[
+	{
+		"name": "bs_translationtransfer_translations",
+		"comment": "Links between source and target pages of translations",
+		"columns": [
+			{
+				"name": "tt_translations_source_prefixed_title_key",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "tt_translations_source_normalized_title",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "tt_translations_source_lang",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 10
+				}
+			},
+			{
+				"name": "tt_translations_target_prefixed_title_key",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "tt_translations_target_normalized_title",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "tt_translations_target_lang",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 10
+				}
+			},
+			{
+				"name": "tt_translations_release_date",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 15
+				}
+			},
+			{
+				"name": "tt_translations_source_last_change_date",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 15
+				}
+			},
+			{
+				"name": "tt_translations_translation_acked",
+				"type": "mwtinyint",
+				"options": {
+					"notnull": true,
+					"default": 0
+				}
+			},
+			{
+				"name": "tt_translations_target_last_change_date",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 15
+				}
+			}
+		],
+		"indexes": [
+			{
+				"name": "bs_translationtransfer_translations_source_normalized_title",
+				"columns": [
+					"tt_translations_source_normalized_title"
+				],
+				"unique": false
+			},
+			{
+				"name": "bs_translationtransfer_translations_target_normalized_title",
+				"columns": [
+					"tt_translations_target_normalized_title"
+				],
+				"unique": false
+			},
+			{
+				"name": "bs_translationtransfer_translations_source_lang",
+				"columns": [
+					"tt_translations_source_lang"
+				],
+				"unique": false
+			},
+			{
+				"name": "bs_translationtransfer_translations_target_lang",
+				"columns": [
+					"tt_translations_target_lang"
+				],
+				"unique": false
+			},
+			{
+				"name": "bs_translationtransfer_translations_release_date",
+				"columns": [
+					"tt_translations_release_date"
+				],
+				"unique": false
+			}
+		],
+		"pk": [
+			"tt_translations_target_prefixed_title_key",
+			"tt_translations_target_lang"
+		]
+	}
+]
