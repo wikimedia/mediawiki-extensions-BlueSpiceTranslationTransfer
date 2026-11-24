@@ -1,0 +1,28 @@
+[
+	{
+		"name": "bs_tt_glossary",
+		"comment": "Glossaries",
+		"columns": [
+			{
+				"name": "tt_glossary_id",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 40
+				}
+			},
+			{
+				"name": "tt_glossary_lang",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 10
+				}
+			}
+		],
+		"indexes": [],
+		"pk": [
+			"tt_glossary_id"
+		]
+	}
+]

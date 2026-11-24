@@ -12,20 +12,24 @@ class AddDictionaryTable implements LoadExtensionSchemaUpdatesHook {
 	 */
 	public function onLoadExtensionSchemaUpdates( $updater ) {
 		$base = dirname( dirname( dirname( __DIR__ ) ) );
+		$dbType = $updater->getDB()->getType();
 
 		$updater->addExtensionTable(
 			'bs_tt_dictionary_title',
-			"$base/maintenance/db/bs_tt_dictionary_title.sql"
+			"$base/maintenance/db/sql/$dbType/bs_tt_dictionary_title-generated.sql"
 		);
 
-		// Can we use that to add 2 columns at once?
-		// It should work, but could be wrong in semantic way.
-		// Used "extensions/AbuseFilter/db_patches/mysql/patch-split-afl_filter.sql" as a reference
-		$updater->addExtensionField(
-			'bs_tt_dictionary_title',
-			'tt_dt_source_normalized_text',
-			"$base/maintenance/db/bs_tt_dictionary_title.normalization.sql"
-		);
+		if ( $dbType === 'mysql' ) {
+			// Legacy patch for installations created before the abstract schema was introduced
+			// Can we use that to add 2 columns at once?
+			// It should work, but could be wrong in semantic way.
+			// Used "extensions/AbuseFilter/db_patches/mysql/patch-split-afl_filter.sql" as a reference
+			$updater->addExtensionField(
+				'bs_tt_dictionary_title',
+				'tt_dt_source_normalized_text',
+				"$base/maintenance/db/bs_tt_dictionary_title.normalization.sql"
+			);
+		}
 
 		// Fill "normalized" columns for already existing records
 		$updater->addPostDatabaseUpdateMaintenance(

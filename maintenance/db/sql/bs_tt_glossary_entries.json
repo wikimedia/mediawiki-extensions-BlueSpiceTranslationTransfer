@@ -1,0 +1,53 @@
+[
+	{
+		"name": "bs_tt_glossary_entries",
+		"comment": "Entries of the glossaries",
+		"columns": [
+			{
+				"name": "tt_ge_source_text",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "tt_ge_source_normalized_text",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "tt_ge_lang",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 10
+				}
+			},
+			{
+				"name": "tt_ge_translation",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "tt_ge_normalized_translation",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			}
+		],
+		"indexes": [],
+		"pk": [
+			"tt_ge_source_text",
+			"tt_ge_lang"
+		]
+	}
+]

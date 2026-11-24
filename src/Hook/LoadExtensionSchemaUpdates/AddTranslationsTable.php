@@ -15,10 +15,16 @@ class AddTranslationsTable implements LoadExtensionSchemaUpdatesHook {
 		}
 
 		$base = dirname( dirname( dirname( __DIR__ ) ) );
+		$dbType = $updater->getDB()->getType();
 		$updater->addExtensionTable(
 			'bs_translationtransfer_translations',
-			"$base/maintenance/db/bs_translationtransfer_translations.sql"
+			"$base/maintenance/db/sql/$dbType/bs_translationtransfer_translations-generated.sql"
 		);
+
+		if ( $dbType !== 'mysql' ) {
+			return true;
+		}
+		// Legacy patches for installations created before the abstract schema was introduced
 		$updater->addExtensionField(
 			'bs_translationtransfer_translations',
 			'tt_translations_translation_acked',

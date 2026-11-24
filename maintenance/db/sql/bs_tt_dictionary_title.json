@@ -1,0 +1,61 @@
+[
+	{
+		"name": "bs_tt_dictionary_title",
+		"comment": "Dictionary of translated page titles",
+		"columns": [
+			{
+				"name": "tt_dt_source_ns_id",
+				"type": "integer",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "tt_dt_source_text",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "tt_dt_source_normalized_text",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "tt_dt_lang",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 10
+				}
+			},
+			{
+				"name": "tt_dt_translation",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "tt_dt_normalized_translation",
+				"type": "string",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			}
+		],
+		"indexes": [],
+		"pk": [
+			"tt_dt_source_ns_id",
+			"tt_dt_source_text",
+			"tt_dt_lang"
+		]
+	}
+]
