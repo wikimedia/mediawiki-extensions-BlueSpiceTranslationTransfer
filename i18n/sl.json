@@ -7,5 +7,6 @@
 	"bs-translation-transfer-ui-add": "Dodaj",
 	"bs-translation-transfer-dictionary-action-remove": "Odstrani",
 	"bs-translation-transfer-dictionary-remove-dialog-delete": "Odstrani",
-	"bs-translation-transfer-glossary-action-remove": "Odstrani"
+	"bs-translation-transfer-glossary-action-remove": "Odstrani",
+	"bs-translation-transfer-overview-target-lang-column": "Ciljni jezik"
 }
